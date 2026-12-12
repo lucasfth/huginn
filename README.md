@@ -14,14 +14,9 @@
   ⠁⠔⠁
 ```
 
-<p align="center">
-  <a href="https://discord.com/invite/3cU7Bz4UPx"><img alt="Discord" src="https://img.shields.io/badge/discord-community-5865F2?style=flat-square&logo=discord&logoColor=white" /></a>
-  <a href="https://www.npmjs.com/package/@earendil-works/pi-coding-agent"><img alt="npm" src="https://img.shields.io/npm/v/@earendil-works/pi-coding-agent?style=flat-square" /></a>
-</p>
-
-> New issues and PRs from new contributors are auto-closed by default. Maintainers review auto-closed issues daily. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-**Huginn** — a personal fork of [Pi](https://github.com/earendil-works/pi). Same minimal, extensible agent harness; upstream package names are kept so Pi extensions and packages stay compatible.
+> **Huginn** — a personal fork of [Pi](https://github.com/earendil-works/pi): the same minimal, extensible agent harness, trimmed and branded. Upstream package names are kept so Pi extensions and packages stay compatible; this fork tracks upstream `main` and strips telemetry/analytics.
+>
+> The name: Huginn (Old Norse *thought*) is one of Odin's two ravens — they fly across the world and return with news. Fitting for an agent that watches your codebase and reports back.
 
 # Huginn (Pi fork)
 
@@ -35,44 +30,34 @@ Use Pi [interactively](packages/coding-agent/docs/usage.md), automate it in [pri
 
 ## Getting started
 
-Install the command-line interface:
+Install the command-line interface from source:
 
 ```bash
-curl -fsSL https://pi.dev/install.sh | sh
+git clone https://github.com/lucasfth/huginn
+cd huginn
+npm install --ignore-scripts
+npm run build
+cd packages/coding-agent && npm link
 ```
 
-On Windows:
+`npm link` puts the `pi` command on your PATH. Huginn requires Node.js 22.19 or newer and does not require dependency lifecycle scripts for a normal npm installation.
 
-```shell
-powershell -c "irm https://pi.dev/install.ps1 | iex"
-```
-
-The installer pins all dependencies and updates Pi with `pi update`. Alternatively, install directly with npm, which does not pin transitive dependencies:
-
-```bash
-npm install -g --ignore-scripts @earendil-works/pi-coding-agent
-```
-
-Pi requires Node.js 22.19 or newer. The macOS, Linux, and Windows installers can install it if needed. Pi does not require dependency lifecycle scripts for a normal npm installation.
-
-Start Pi in the directory where you want it to work:
+Start it in the directory where you want it to work:
 
 ```bash
 cd /path/to/project
 pi
 ```
 
-For a built-in AI provider, run `/login` inside Pi to connect a subscription or API key. Then give Pi a task.
-
-See the [documentation](https://pi.dev/docs/latest) for full setup and usage instructions, or [visit pi.dev](https://pi.dev) for demos.
+For a built-in AI provider, run `/login` inside Pi to connect a subscription or API key. Then give it a task. Upstream Pi documentation and demos remain at [pi.dev](https://pi.dev).
 
 ## Run with Nix
 
 ```bash
-nix run github:earendil-works/pi/stable
+nix run github:lucasfth/huginn/stable
 ```
 
-`stable` points at the latest release. Install it with `nix profile add github:earendil-works/pi/stable` and update with `nix profile upgrade pi`. Use a release tag such as `github:earendil-works/pi/v1.0.0` to pin a version, or `github:earendil-works/pi` for unreleased changes on `main`. Nix builds Pi from source.
+`stable` points at the latest release. Install it with `nix profile add github:lucasfth/huginn/stable` and update with `nix profile upgrade pi`. Use a release tag such as `github:lucasfth/huginn/v1.0.0` to pin a version, or `github:lucasfth/huginn` for unreleased changes on `main`. Nix builds Huginn from source.
 
 Supports ARM64 and x86-64 on Linux and macOS. Use `nix build .` or `nix run .` to build or run your checkout.
 
@@ -88,10 +73,7 @@ This monorepo contains the Pi CLI and its supporting libraries.
 
 | Package | Description |
 |---------|-------------|
-| **[@earendil-works/chord](packages/chord)** | Object runtime for apps across processes: contracts, documents, a store, links, plugins with hot reload, HTTP, workers, web and terminal clients |
-| **[@earendil-works/pi-telemetry](packages/telemetry)** | Vendor-neutral telemetry contracts, reference adapter, conformance tests, and typed schemas |
 | **[@earendil-works/pi-ai](packages/ai)** | Unified multi-provider LLM API (OpenAI, Anthropic, Google, etc.) |
-| **[@earendil-works/pi-durable](packages/durable)** | Durable conversation, task, and document runtime |
 | **[@earendil-works/pi-agent-core](packages/agent)** | Agent runtime with tool calling and state management |
 | **[@earendil-works/pi-coding-agent](packages/coding-agent)** | Interactive coding agent CLI |
 | **[@earendil-works/pi-tui](packages/tui)** | Terminal UI library with differential rendering |
@@ -141,7 +123,7 @@ its Pi dependencies from the same artifact set. npm is the default:
 node scripts/use-local-packages.mjs \
   --manifest .artifacts/pi-packages/manifest.json \
   --consumer ../my-project \
-  --package @earendil-works/pi-durable \
+  --package @earendil-works/pi-coding-agent \
   --package @earendil-works/pi-agent-core
 cd ../my-project
 npm install --ignore-scripts
