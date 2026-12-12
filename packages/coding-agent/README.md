@@ -22,7 +22,7 @@ npm run build
 cd packages/coding-agent && npm link
 ```
 
-`npm link` puts the `pi` command on your PATH. Huginn requires Node.js 22.19 or newer and does not require dependency lifecycle scripts for a normal npm installation. Nix users can install from the fork's flake: `nix profile add github:lucasfth/huginn/stable`. See the [quickstart](docs/quickstart.md#1-install-pi) for pinning.
+`npm link` puts both `pi` and `hugi` on your PATH — `hugi` is the Old Norse short form, identical CLI. Huginn requires Node.js 22.19 or newer and does not require dependency lifecycle scripts for a normal npm installation. Nix users can install from the fork's flake: `nix profile add github:lucasfth/huginn/stable`. See the [quickstart](docs/quickstart.md#1-install-pi) for pinning.
 
 Start Pi in the directory where you want it to work:
 
