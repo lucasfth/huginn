@@ -16,7 +16,7 @@ npm run build
 cd packages/coding-agent && npm link
 ```
 
-`npm link` puts the `pi` command on your PATH. Huginn does not require dependency lifecycle scripts for a normal npm installation. To update, `git pull` and re-run `npm install --ignore-scripts && npm run build`.
+`npm link` puts both `pi` and `hugi` on your PATH — `hugi` is the Old Norse short form, identical CLI. Huginn does not require dependency lifecycle scripts for a normal npm installation. To update, `git pull` and re-run `npm install --ignore-scripts && npm run build`.
 
 With Nix on macOS or Linux, install from the fork's flake. Nix builds Huginn from source:
 

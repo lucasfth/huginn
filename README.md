@@ -40,7 +40,7 @@ npm run build
 cd packages/coding-agent && npm link
 ```
 
-`npm link` puts the `pi` command on your PATH. Huginn requires Node.js 22.19 or newer and does not require dependency lifecycle scripts for a normal npm installation.
+`npm link` puts both `pi` and `hugi` on your PATH — `hugi` is the Old Norse short form, identical CLI. Huginn requires Node.js 22.19 or newer and does not require dependency lifecycle scripts for a normal npm installation.
 
 Start it in the directory where you want it to work:
 
