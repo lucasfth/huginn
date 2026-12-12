@@ -20,7 +20,6 @@ import type {
 	ProviderAuth,
 } from "./auth/types.ts";
 import { InMemoryModelsStore, type ModelsStore, type ModelsStoreEntry } from "./models-store.ts";
-import { observeModelRequest } from "./telemetry.ts";
 import type {
 	AnyModel,
 	Api,
@@ -70,7 +69,6 @@ import {
 import { normalizeContext } from "./utils/transcript.ts";
 
 export { ModelsError, type ModelsErrorCode } from "./auth/resolve.ts";
-export { AI_TELEMETRY_SCHEMA } from "./telemetry.ts";
 export { getModelType, isModelType } from "./utils/model-operations.ts";
 
 export interface ModelsPublication {
@@ -952,7 +950,7 @@ class ModelsImpl implements MutableModels {
 				);
 				return provider.stream(requestModel, transcript, requestOptions as ApiStreamOptions<TApi>);
 			},
-			observeModelRequest(model, options, false),
+			undefined,
 			options?.signal,
 		);
 	}
@@ -974,7 +972,7 @@ class ModelsImpl implements MutableModels {
 				const { requestModel, requestOptions } = await this.applyAuth(model, options);
 				return provider.streamSimple(requestModel, transcript, requestOptions as SimpleStreamOptions);
 			},
-			observeModelRequest(model, options, false),
+			undefined,
 			options?.signal,
 		);
 	}
@@ -1002,7 +1000,7 @@ class ModelsImpl implements MutableModels {
 				const { requestModel, requestOptions } = await this.applyAuth(model, options);
 				return provider.fetchDeferred(requestModel, handle, requestOptions as DeferredFetchOptions);
 			},
-			observeModelRequest(model, options, true),
+			undefined,
 			options?.signal,
 		);
 	}

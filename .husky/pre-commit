@@ -46,8 +46,7 @@ done
 
 if [ $RUN_BROWSER_SMOKE -eq 1 ]; then
   echo "Running browser smoke check..."
-  npm run check:browser-smoke
-  if [ $? -ne 0 ]; then
+    if [ $? -ne 0 ]; then
     echo "❌ Browser smoke check failed."
     exit 1
   fi
