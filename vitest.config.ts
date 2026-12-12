@@ -1,14 +1,12 @@
 // The whole repository's vitest suites as one run: every package's config is a project, so one pool schedules all test
 // files (no package waits for another to finish), longest first (`LongestFirst`). A new package's vitest config is added
-// to `projects`. A package's own `npm test` still runs its config alone (Durable's runs its projects here);
+// to `projects`. A package's own `npm test` still runs its config alone;
 // `scripts/test-suite.sh` picks projects for CI's parallel jobs.
 
 import { availableParallelism } from "node:os";
 import { relative } from "node:path";
-import { fileURLToPath } from "node:url";
 import { BaseSequencer, type TestSpecification } from "vitest/node";
-import { defineConfig, mergeConfig } from "vitest/config";
-import durable from "./packages/durable/vitest.config.ts";
+import { defineConfig } from "vitest/config";
 
 /**
  * Orders the test files of every project together, the longest first by the last run's durations (files without one,
@@ -47,35 +45,11 @@ export default defineConfig({
 		projects: [
 			"packages/agent",
 			"packages/ai",
-			"packages/chord",
 			"packages/codemode",
 			"packages/coding-agent",
-			"packages/env",
 			"packages/mcp",
 			"packages/schema",
-			"packages/telemetry",
-			"packages/evals/vitest.test.config.ts",
-			"packages/durable/vitest.config.ts",
-			// Durable's suite again with the Session's document cache evicting each unattached document right after use,
-			// without the files that never open a Session (they would run the same code twice).
-			mergeConfig(durable, {
-				test: {
-					name: "durable-evicting",
-					root: fileURLToPath(new URL("./packages/durable", import.meta.url)),
-					env: { PI_DURABLE_DOCUMENT_RETENTION_MS: "0" },
-					exclude: [
-						"test/codemode-imports.test.ts",
-						"test/env-*.test.ts",
-						"test/images-*.test.ts",
-						"test/sqlite-commit*.test.ts",
-						"test/storage-runtime-boundary.test.ts",
-						"test/tool-args-typebox.test.ts",
-						"test/tools-images*.test.ts",
-					],
-				},
-			}),
-			"packages/durable/vitest.store.config.ts",
-			"packages/durable/test-workers/vitest.config.ts",
+
 		],
 	},
 });
