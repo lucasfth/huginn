@@ -1,4 +1,5 @@
-{  "name": "pi-monorepo",
+{
+  "name": "huginn-monorepo",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -71,5 +72,11 @@
   "version": "0.0.3",
   "overrides": {
     "protobufjs": "7.6.6"
-  }
+  },
+  "description": "Huginn \u2014 personal fork of the Pi agent harness",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lucasfth/huginn.git"
+  },
+  "homepage": "https://github.com/lucasfth/huginn#readme"
 }
