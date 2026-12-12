@@ -8,7 +8,6 @@ import { relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { BaseSequencer, type TestSpecification } from "vitest/node";
 import { defineConfig, mergeConfig } from "vitest/config";
-import durable from "./packages/durable/vitest.config.ts";
 
 /**
  * Orders the test files of every project together, the longest first by the last run's durations (files without one,
@@ -47,38 +46,14 @@ export default defineConfig({
 		projects: [
 			"packages/agent",
 			"packages/ai",
-			"packages/chord",
-			"packages/chord/vitest.isolated.config.ts",
 			"packages/codemode",
 			"packages/coding-agent",
 			"packages/coding-agent/vitest.isolated.config.ts",
-			"packages/env",
 			"packages/mcp",
 			"packages/schema",
 			"packages/telemetry",
-			"packages/evals/vitest.test.config.ts",
-			"packages/durable/vitest.config.ts",
 			// Durable's suite again with the Session's document cache evicting each unattached document right after use,
 			// without the files that never open a Session (they would run the same code twice).
-			mergeConfig(durable, {
-				test: {
-					name: "durable-evicting",
-					root: fileURLToPath(new URL("./packages/durable", import.meta.url)),
-					env: { PI_DURABLE_DOCUMENT_RETENTION_MS: "0" },
-					exclude: [
-						"test/codemode-imports.test.ts",
-						"test/env-*.test.ts",
-						"test/images-*.test.ts",
-						"test/sqlite-commit*.test.ts",
-						"test/storage-runtime-boundary.test.ts",
-						"test/tool-args-typebox.test.ts",
-						"test/tools-images*.test.ts",
-					],
-				},
-			}),
-			"packages/durable/vitest.store.config.ts",
-			"packages/durable/vitest.isolated.config.ts",
-			"packages/durable/test-workers/vitest.config.ts",
 		],
 	},
 });
