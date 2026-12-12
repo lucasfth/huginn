@@ -1,16 +1,6 @@
-<p align="center">
-  <a href="https://pi.dev">
-    <img alt="Pi logo" src="https://pi.dev/logo-auto.svg" width="128">
-  </a>
-</p>
-<p align="center">
-  <a href="https://discord.com/invite/3cU7Bz4UPx"><img alt="Discord" src="https://img.shields.io/badge/discord-community-5865F2?style=flat-square&logo=discord&logoColor=white" /></a>
-  <a href="https://www.npmjs.com/package/@earendil-works/pi-coding-agent"><img alt="npm" src="https://img.shields.io/npm/v/@earendil-works/pi-coding-agent?style=flat-square&logo=npm&logoColor=white" /></a>
-</p>
+> **Huginn** — a personal fork of [Pi](https://github.com/earendil-works/pi): the same minimal, extensible agent harness, trimmed and branded. Upstream package names are kept so Pi extensions and packages stay compatible.
 
-> New issues and PRs from new contributors are closed automatically. Maintainers review closed submissions daily. See [CONTRIBUTING.md](https://github.com/earendil-works/pi/blob/main/CONTRIBUTING.md).
-
-# Pi
+# Huginn (Pi fork)
 
 Pi is a minimal, extensible agent harness that you can make your own.
 
@@ -22,27 +12,17 @@ Use Pi [interactively](docs/usage.md), automate it in [print or JSON mode](docs/
 
 ## Getting started
 
-Install the command-line interface:
+Install from source:
 
 ```bash
-curl -fsSL https://pi.dev/install.sh | sh
+git clone https://github.com/lucasfth/huginn
+cd huginn
+npm install --ignore-scripts
+npm run build
+cd packages/coding-agent && npm link
 ```
 
-On Windows:
-
-```shell
-powershell -c "irm https://pi.dev/install.ps1 | iex"
-```
-
-The installer pins all dependencies and updates Pi with `pi update`. Alternatively, install directly with npm, which does not pin transitive dependencies:
-
-```bash
-npm install -g --ignore-scripts @earendil-works/pi-coding-agent
-```
-
-Pi requires Node.js 22.19 or newer. The macOS, Linux, and Windows installers can install it if needed. Pi does not require dependency lifecycle scripts for a normal npm installation.
-
-On macOS and Linux, Nix users can install the latest release with `nix profile add github:earendil-works/pi/stable`. See the [quickstart](docs/quickstart.md#1-install-pi) for updating and pinning releases.
+`npm link` puts the `pi` command on your PATH. Huginn requires Node.js 22.19 or newer and does not require dependency lifecycle scripts for a normal npm installation. Nix users can install from the fork's flake: `nix profile add github:lucasfth/huginn/stable`. See the [quickstart](docs/quickstart.md#1-install-pi) for pinning.
 
 Start Pi in the directory where you want it to work:
 

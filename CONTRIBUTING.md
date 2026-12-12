@@ -22,7 +22,7 @@ If you use an agent, run it from the `pi` root directory so it picks up `AGENTS.
 
 All issues and PRs from new contributors are auto-closed by default.
 
-Issues submitted Friday through Sunday are not guaranteed to be reviewed.  If something is urgent, ask on Discord: https://discord.com/invite/3cU7Bz4UPx
+This is a personal fork: open issues on the [fork's issue tracker](https://github.com/lucasfth/huginn/issues).
 
 Maintainers review auto-closed issues daily and reopen worthwhile ones. Issues that do not meet the quality bar below will not be reopened or receive a reply.
 
@@ -72,7 +72,7 @@ If you are adding a new provider to `packages/ai`, see `AGENTS.md` for required 
 
 ## Questions?
 
-Ask on [Discord](https://discord.com/invite/nKXTsAcmbT).
+Open an issue on the [fork's issue tracker](https://github.com/lucasfth/huginn/issues).
 
 ## FAQ
 
