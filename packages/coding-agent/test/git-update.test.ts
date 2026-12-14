@@ -271,9 +271,10 @@ describe("DefaultPackageManager git update", () => {
 			mkdirSync(remoteDir, { recursive: true });
 			initGitRepo(remoteDir);
 			const v1Commit = createCommit(remoteDir, "extension.ts", "// v1", "Initial commit");
-			git(["tag", "v1"], remoteDir);
+			// tag.gpgsign=true would otherwise make git tag open an editor for the tag message.
+			git(["-c", "tag.gpgsign=false", "tag", "v1"], remoteDir);
 			const v2Commit = createCommit(remoteDir, "extension.ts", "// v2", "Second commit");
-			git(["tag", "v2"], remoteDir);
+			git(["-c", "tag.gpgsign=false", "tag", "v2"], remoteDir);
 
 			mkdirSync(join(agentDir, "git", "github.com", "test"), { recursive: true });
 			git(["clone", remoteDir, installedDir], tempDir);
