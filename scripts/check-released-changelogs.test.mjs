@@ -21,7 +21,8 @@ function releasedRepository(t) {
 	git("init", "--quiet");
 	git("add", ".");
 	git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "--quiet", "-m", "Release v1.0.0");
-	git("tag", "v1.0.0");
+	// tag.gpgsign=true would otherwise make git tag open an editor for the tag message.
+	git("-c", "tag.gpgsign=false", "tag", "v1.0.0");
 	return root;
 }
 
