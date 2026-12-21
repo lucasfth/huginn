@@ -186,6 +186,17 @@ cd "pi-${VERSION}"
 
 The archive includes release model data and native prebuilds. `--offline-model-data` uses that model data without refreshing provider catalogs. The script installs dependencies and builds the executable with its runtime assets; pass `--skip-install` if dependencies are already provided.
 
+### Opt-in bytecode build
+
+From a Huginn checkout, use stock Bun 1.4.5 or newer:
+
+```bash
+./scripts/build-binaries.sh --bytecode --platform darwin-arm64 --out "$PWD/out-bytecode"
+./out-bytecode/darwin-arm64/pi --version
+```
+
+This ports the [Pi-Bolt 1.6.0](https://github.com/opensec-git/Pi-Bolt/releases/tag/pi-bolt-v1.6.0) stock-Bun build technique: precompiled JavaScript bytecode and split modules. It does not include Pi-Bolt’s patched AOT runtime, installers, or telemetry. The npm and Nix launch paths are unchanged.
+
 ## Supply-chain hardening
 
 We treat npm dependency changes as reviewed code changes.

@@ -4,12 +4,13 @@
 # Mirrors .github/workflows/build-binaries.yml
 #
 # Usage:
-#   ./scripts/build-binaries.sh [--skip-install] [--skip-build] [--offline-model-data] [--platform <platform>] [--out <dir>]
+#   ./scripts/build-binaries.sh [--skip-install] [--skip-build] [--offline-model-data] [--bytecode] [--platform <platform>] [--out <dir>]
 #
 # Options:
 #   --skip-install       Skip npm ci
 #   --skip-build         Skip the package build
 #   --offline-model-data Build with bundled model data instead of refreshing it
+#   --bytecode          Precompile JavaScript to Bun bytecode (requires stock Bun 1.4.5 or newer)
 #   --platform <name>    Build only for specified platform (darwin-arm64, darwin-x64, linux-x64, linux-arm64, windows-x64, windows-arm64)
 #   --out <dir>          Output directory (default: packages/coding-agent/binaries)
 #
@@ -29,6 +30,7 @@ cd "$(dirname "$0")/.."
 SKIP_INSTALL=false
 SKIP_BUILD=false
 OFFLINE_MODEL_DATA=false
+BYTECODE=false
 PLATFORM=""
 OUTPUT_DIR=""
 
@@ -44,6 +46,10 @@ while [[ $# -gt 0 ]]; do
             ;;
         --offline-model-data)
             OFFLINE_MODEL_DATA=true
+            shift
+            ;;
+        --bytecode)
+            BYTECODE=true
             shift
             ;;
         --platform)
@@ -131,11 +137,16 @@ for platform in "${PLATFORMS[@]}"; do
     # project env files do not leak into pi's environment (see #10473). Enable
     # package.json autoload so extension dependencies resolve through their
     # package.json main/exports entries instead of only a root index.* (see #12012).
-    if [[ "$platform" == windows-* ]]; then
-        bun build --compile --no-compile-autoload-bunfig --no-compile-autoload-dotenv --compile-autoload-package-json --target="$bun_target" ./dist/bun/cli.js ./src/utils/image-resize-worker.ts ./src/extensions/codemode/worker.ts --outfile "$OUTPUT_DIR/$platform/pi.exe"
-    else
-        bun build --compile --no-compile-autoload-bunfig --no-compile-autoload-dotenv --compile-autoload-package-json --target="$bun_target" ./dist/bun/cli.js ./src/utils/image-resize-worker.ts ./src/extensions/codemode/worker.ts --outfile "$OUTPUT_DIR/$platform/pi"
+    build_args=(--compile --no-compile-autoload-bunfig --no-compile-autoload-dotenv --compile-autoload-package-json --target="$bun_target")
+    if [[ "$BYTECODE" == "true" ]]; then
+        # Pi-Bolt's stock-Bun comparison build uses bytecode, not its patched AOT engine.
+        build_args+=(--bytecode --format=esm --splitting)
     fi
+    binary=pi
+    if [[ "$platform" == windows-* ]]; then
+        binary=pi.exe
+    fi
+    bun build "${build_args[@]}" ./dist/bun/cli.js ./src/utils/image-resize-worker.ts ./src/extensions/codemode/worker.ts --outfile "$OUTPUT_DIR/$platform/$binary"
 done
 
 echo "==> Creating release archives..."
